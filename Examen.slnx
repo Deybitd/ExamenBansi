@@ -1,0 +1,9 @@
+<Solution>
+  <Project Path="Examen.API/Examen.API.csproj" />
+  <Project Path="Examen.Application/Examen.Application.csproj" />
+  <Project Path="Examen.Domain/Examen.Domain.csproj" />
+  <Project Path="Examen.FrontEndMVC/Examen.FrontEndMVC.csproj" />
+  <Project Path="Examen.Infrastructure/Examen.Infrastructure.csproj" />
+  <Project Path="Examen.SP/Examen.SP.csproj" />
+  <Project Path="Examen.Tests/Examen.Tests.csproj" />
+</Solution>

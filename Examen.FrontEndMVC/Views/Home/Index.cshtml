@@ -1,0 +1,19 @@
+@{
+    ViewData["Title"] = "Inicio";
+}
+
+<div class="text-center py-5">
+    <h1 class="display-5 fw-bold">Sistema de Gestión de Exámenes</h1>
+    <p class="lead text-muted mb-4">
+        Aplicación CRUD con Clean Architecture usando .NET 10.<br />
+        Seleccione el método de acceso a datos: Entity Framework o Stored Procedures.
+    </p>
+    <div class="d-flex justify-content-center gap-3">
+        <a asp-controller="Examen" asp-action="Index" asp-route-metodo="EF" class="btn btn-primary btn-lg px-4">
+            Usar Entity Framework
+        </a>
+        <a asp-controller="Examen" asp-action="Index" asp-route-metodo="SP" class="btn btn-outline-purple btn-lg px-4" style="border-color: #6f42c1; color: #6f42c1;">
+            Usar Stored Procedures
+        </a>
+    </div>
+</div>
