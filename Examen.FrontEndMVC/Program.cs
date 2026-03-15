@@ -10,15 +10,19 @@ builder.Services.AddControllersWithViews();
 
 var apiBaseUrl = builder.Configuration["ApiSettings:BaseUrl"]
     ?? "http://localhost:5212";
+if (!apiBaseUrl.EndsWith('/')) apiBaseUrl += "/";
 
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection")
     ?? throw new InvalidOperationException("Connection string 'DefaultConnection' not found.");
+
+builder.Services.AddHttpClient("AuthClient");
+builder.Services.AddTransient<JwtAuthHandler>();
 
 builder.Services.AddHttpClient<ExamenApiService>(client =>
 {
     client.BaseAddress = new Uri(apiBaseUrl);
     client.DefaultRequestHeaders.Add("Accept", "application/json");
-});
+}).AddHttpMessageHandler<JwtAuthHandler>();
 
 builder.Services.AddKeyedScoped<IExamenService>("EF",
     (sp, _) => sp.GetRequiredService<ExamenApiService>());

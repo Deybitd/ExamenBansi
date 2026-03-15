@@ -1,6 +1,42 @@
-@Examen.API_HostAddress = http://localhost:5212
+@host = http://localhost:5212
+@token = {{login.response.body.token}}
 
-GET {{Examen.API_HostAddress}}/weatherforecast/
+### Login - Obtener token JWT
+# @name login
+POST {{host}}/api/Auth/login
+Content-Type: application/json
+
+{
+  "username": "admin",
+  "password": "admin123"
+}
+
+### Consultar todos los exámenes
+GET {{host}}/api/Examen
 Accept: application/json
+Authorization: Bearer {{token}}
 
-###
+### Agregar un examen
+POST {{host}}/api/Examen
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "nombre": "Matemáticas",
+  "descripcion": "Examen de álgebra y cálculo"
+}
+
+### Actualizar un examen
+PUT {{host}}/api/Examen
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "idExamen": 1,
+  "nombre": "Matemáticas Avanzadas",
+  "descripcion": "Examen de cálculo diferencial e integral"
+}
+
+### Eliminar un examen por ID
+DELETE {{host}}/api/Examen/1
+Authorization: Bearer {{token}}

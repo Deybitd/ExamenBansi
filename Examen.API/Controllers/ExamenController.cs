@@ -1,9 +1,11 @@
 using Examen.Application.DTOs;
 using Examen.Application.Interfaces;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Examen.API.Controllers;
 
+[Authorize]
 [ApiController]
 [Route("api/[controller]")]
 public class ExamenController : ControllerBase
